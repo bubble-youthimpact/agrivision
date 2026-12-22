@@ -292,8 +292,7 @@ main > section {
   padding-block: 32px 72px;
 }
 #mb,
-#zm,
-.mo {
+#zm {
   display: none;
 }
 /* 태블릿·휴대폰: 상단 고정 헤더와 펼침 메뉴 */
@@ -373,8 +372,7 @@ main > section {
     z-index: -1;
     background: #0006;
   }
-  nav a,
-  nav .mo {
+  nav a {
     display: flex;
     align-items: center;
     min-height: 52px;
@@ -398,7 +396,10 @@ main > section {
     padding-top: 24px;
   }
 }
-@media (min-width: 901px) and (max-width: 1060px) {
+@media (min-width: 901px) and (max-width: 1140px) {
+  nav a {
+    margin-left: 22px;
+  }
   .logo span {
     display: none;
   }
@@ -886,14 +887,17 @@ textarea:focus-visible {
   margin-top: 6px;
 }
 #v-guide h2,
+#v-about h2,
 #v-privacy h2 {
   margin-top: 48px;
 }
 #v-guide .w > *,
+#v-about .w > *,
 #v-privacy .w > * {
   max-width: 900px;
 }
 #v-guide .w,
+#v-about .w,
 #v-privacy .w {
   max-width: 1240px;
 }
@@ -945,7 +949,7 @@ footer a {
 .shots figure {
   margin: 0;
 }
-.shots button {
+.shots .tile {
   display: block;
   position: relative;
   width: 100%;
@@ -1020,6 +1024,93 @@ footer a {
   font-weight: 600;
   text-underline-offset: 3px;
 }
+/* 프로젝트 소개 */
+#v-about .w > .partner {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+  margin-top: 30px;
+  padding: 28px 0;
+  border-block: 1.5px solid var(--ink);
+}
+#v-about .partner h2 {
+  margin: 0;
+  font-size: 26px;
+}
+.partner p {
+  margin-top: 12px;
+}
+.partner .shots {
+  margin: 0;
+}
+.body {
+  margin-top: 12px;
+}
+[lang='ko'] {
+  word-break: keep-all;
+}
+h2 [lang='ko'] {
+  font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  letter-spacing: -0.02em;
+}
+.lks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+.plan {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.plan li {
+  display: grid;
+  grid-template-columns: 12em minmax(0, 1fr);
+  gap: 4px 28px;
+  position: relative;
+  padding: 0 0 24px 28px;
+}
+/* 단계를 잇는 선과 점 */
+.plan li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--mark);
+}
+.plan li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 18px;
+  bottom: -7px;
+  width: 1px;
+  background: var(--edge);
+}
+.plan span {
+  color: var(--sub);
+}
+.plan h3 {
+  font-size: 16px;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  #v-about .w > .partner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 0;
+  }
+  .plan li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
 /* 크게 보기 중에는 페이지 스크롤바를 숨겨 오른쪽 여백이 가려지지 않게 함 */
 html:has(#lb[open]) {
   overflow: hidden;
@@ -1098,6 +1189,12 @@ html:has(#lb[open]) {
 }
 .lbar :focus-visible {
   outline-color: #84bfe6;
+}
+
+.fl {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
 }
 
 /* 휴대폰 */

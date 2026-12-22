@@ -459,6 +459,7 @@ const PATHS = {
     report: 'reports',
     media: 'media',
     guide: 'methods',
+    about: 'about',
     privacy: 'privacy',
   },
   CLEAN = /^https?:$/.test(location.protocol) && !window.claude && window.top === window,
@@ -513,7 +514,7 @@ $('zm').onclick = () => {
 const views = Object.keys(PATHS);
 let cur = 'map';
 function draw() {
-  ({ map, region, report, photo: () => src || sample(), media() {}, guide() {}, privacy() {} })[cur]();
+  ({ map, region, report, photo: () => src || sample(), media() {}, guide() {}, about() {}, privacy() {} })[cur]();
   const p = S.p;
   S.p = null;
   save();
@@ -521,6 +522,8 @@ function draw() {
 }
 function route() {
   const was = cur;
+  // 화면을 옮기면 재생 중인 영상을 멈춤
+  document.querySelectorAll('.shots video').forEach((v) => v.pause());
   cur = viewNow();
   views.forEach((v) => ($('v-' + v).hidden = v != cur));
   document

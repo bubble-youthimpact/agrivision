@@ -7,7 +7,7 @@
     <meta name="description" content="Upload a color drone photo to calculate its vegetation index (VARI). The photo stays in your browser." />
     <meta
       name="claude:search"
-      content="Precision agriculture platform showing farmland in several regions of South Korea as drone photos and analysis maps. Switch region, flight date and layer, select a plot to see its condition and log action, compare regions, upload a photo for vegetation analysis, and download farm reports and policy memos as PDF files. Includes a media page with photos and videos of a drone flight over rice fields, and a privacy policy. White research-institute look with serif headings, numbered figures and tables. Crop monitoring dashboard."
+      content="Precision agriculture platform showing farmland in several regions of South Korea as drone photos and analysis maps. Switch region, flight date and layer, select a plot to see its condition and log action, compare regions, upload a photo for vegetation analysis, and download farm reports and policy memos as PDF files. Includes a media page with photos and videos of a drone flight over rice fields, an about page with the Seosan partnership and 14-month plan, and a privacy policy. White research-institute look with serif headings, numbered figures and tables. Crop monitoring dashboard."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="canonical" href="https://projectagrivision.com/photo-analysis" />
@@ -44,9 +44,8 @@
           ><span id="mbt">Menu</span>
         </button>
         <nav aria-label="Main" id="nav">
-          <a href="./" data-v="map">Farm map</a><a href="regions" data-v="region">Regions</a><a href="photo-analysis" data-v="photo">Photo analysis</a
-          ><a href="reports" data-v="report">Reports</a><a href="media" data-v="media">Media</a><a href="methods" data-v="guide">Methods</a
-          ><a class="mo" href="privacy" data-v="privacy">Privacy policy</a>
+          <a href="./" data-v="map">Home</a><a href="about" data-v="about">About</a><a href="regions" data-v="region">Regions</a><a href="photo-analysis" data-v="photo">Photo analysis</a
+          ><a href="reports" data-v="report">Reports</a><a href="media" data-v="media">Media</a><a href="methods" data-v="guide">Methods</a>
         </nav>
       </div>
     </header>
@@ -171,7 +170,14 @@
                 Photos and short videos from a drone flight over rice fields on September 21, 2026. The map above uses
                 demonstration data, not images from this flight.
               </p>
-              <p><a class="lk" href="media" data-v="media">See all photos and videos</a></p>
+              <p>
+                AgriVision works in partnership with <span lang="ko">귀농인의 마을</span> in Seosan, a village run with
+                Seosan City subsidies.
+              </p>
+              <p class="lks">
+                <a class="lk" href="media" data-v="media">See all photos and videos</a>
+                <a class="lk" href="about" data-v="about">About the project</a>
+              </p>
             </div>
           </div>
         </div>
@@ -385,6 +391,65 @@
         </div>
       </section>
 
+      <section id="v-about" hidden>
+        <div class="w">
+          <h1>About AgriVision</h1>
+          <p class="lead">
+            AgriVision is a research project that uses drone imaging and computer vision to support farmers in Seosan, and
+            turns the results into policy proposals for the region.
+          </p>
+          <div class="partner">
+            <div>
+              <h2>Partnership with <span lang="ko">귀농인의 마을</span> in Seosan</h2>
+              <p>
+                AgriVision works in partnership with <span lang="ko">귀농인의 마을</span>, a village in Seosan for people
+                returning to farming. The village is run with subsidies from Seosan City.
+              </p>
+              <p>
+                Through the government-funded Rural Return Residency Program (<span lang="ko">귀농인의집</span>), city
+                residents live in Seosan for an extended period to experience farming and prepare for a possible move into
+                agriculture. AgriVision plans to add drone-assisted farming and crop data reading to the program’s
+                training.
+              </p>
+            </div>
+            <div class="shots" data-m="coming-in-to-land"></div>
+          </div>
+          <h2>Why Seosan</h2>
+          <p class="body">
+            Seosan is a key farming region about an hour and a half from Seoul, and it actively promotes rural
+            revitalization. Like much of rural Korea, it faces a changing climate, rising costs and an aging farming
+            population. Many farms still lack regular crop monitoring, precise water-use data, early warning of disease or
+            nutrient deficiency, and data to forecast yields.
+          </p>
+          <h2>What the project does</h2>
+          <dl class="g">
+            <dt>For farmers</dt>
+            <dd>Drone images are analyzed for water distribution, crop health and uneven growth, and returned as a report for each farm.</dd>
+            <dt>For the region</dt>
+            <dd>Farm data is anonymized and combined to show where water and other resources are used inefficiently.</dd>
+            <dt>For policy</dt>
+            <dd>Findings feed research reports and proposals on water management, incentives for precision agriculture and rural revitalization.</dd>
+            <dt>For education</dt>
+            <dd>Results are used to develop training for people preparing to move into farming.</dd>
+          </dl>
+          <h2>Research collaboration</h2>
+          <p class="body">
+            The project is developed with an engineering professor who previously worked as an engineer at Asiana Airlines.
+          </p>
+          <h2>14-month plan</h2>
+          <p class="sub" style="margin-top: 4px">The schedule may shift with planting and harvest seasons.</p>
+          <ol class="plan">
+            <li><span>Months 1–2</span><div><h3>Research and planning</h3><p>Set the research goals, choose pilot farms, agree on data sharing, obtain drone flight permission and fix the imaging protocol.</p></div></li>
+            <li><span>Months 3–4</span><div><h3>Prototype and first field tests</h3><p>Fly over one or two pilot farms, test the image analysis, and settle the flight routes and report format.</p></div></li>
+            <li><span>Months 5–6</span><div><h3>First data collection</h3><p>Fly selected farms systematically, interview farmers, and share the first farm reports with them.</p></div></li>
+            <li><span>Months 7–9</span><div><h3>Refinement and second cycle</h3><p>Improve the analysis using farmers’ feedback, fly again, and compare results across the season.</p></div></li>
+            <li><span>Months 10–12</span><div><h3>Platform and policy research</h3><p>Build this website with anonymized regional data, and draft a research report and a policy memo for Seosan City.</p></div></li>
+            <li><span>Month 13</span><div><h3>Rural education</h3><p>Write a manual on drone-assisted farming and crop data, and hold a workshop for residency participants.</p></div></li>
+            <li><span>Month 14 onward</span><div><h3>Expansion</h3><p>Repeat the cycle with more farms, and work with other universities, regions and public agencies.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
       <section id="v-privacy" hidden>
         <div class="w">
           <h1>Privacy policy</h1>
@@ -446,15 +511,6 @@
             This policy covers the demonstration version. It must be revised before the site collects real farm data,
             drone images or user accounts.
           </p>
-          <h2>Contact</h2>
-          <dl class="g">
-            <dt>Operator</dt>
-            <dd>To be added before public launch</dd>
-            <dt>Privacy officer</dt>
-            <dd>To be added before public launch</dd>
-            <dt>Email</dt>
-            <dd>To be added before public launch</dd>
-          </dl>
         </div>
       </section>
     </main>
@@ -463,10 +519,19 @@
         <div>
           <b>Project AgriVision</b>
           <p>Linking field research, engineering and public policy</p>
+          <p>In partnership with <span lang="ko">귀농인의 마을</span>, Seosan</p>
           <p>Data: AgriVision demonstration dataset, 2026 season</p>
         </div>
-        <div><a href="media" data-v="media">Media</a><a href="methods" data-v="guide">Methods</a><a href="regions" data-v="region">Regions</a><a href="reports" data-v="report">Reports</a
-          ><a href="privacy" data-v="privacy">Privacy policy</a></div>
+        <div class="fl">
+          <a href="./" data-v="map">Home</a>
+          <a href="about" data-v="about">About</a>
+          <a href="regions" data-v="region">Regions</a>
+          <a href="photo-analysis" data-v="photo">Photo analysis</a>
+          <a href="reports" data-v="report">Reports</a>
+          <a href="media" data-v="media">Media</a>
+          <a href="methods" data-v="guide">Methods</a>
+          <a href="privacy" data-v="privacy">Privacy policy</a>
+        </div>
       </div>
     </footer>
     <dialog id="lb" aria-labelledby="lbc">

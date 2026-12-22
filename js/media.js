@@ -34,7 +34,16 @@ const MEDIA = [
       .split(' ')
       .map((id) => {
         const m = MEDIA.find((x) => x.id == id);
-        return `<figure class="${m.w > m.h ? 'land' : 'port'}" style="flex:${m.w / m.h} 1 0"><button data-id="${id}" style="aspect-ratio:${m.w}/${m.h}" aria-label="${m.sec ? 'Play video' : 'Enlarge photo'}: ${m.cap}"><img src="${file(id + '-s.jpg')}" alt="" loading="lazy">${m.sec ? `<span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z"/></svg>${time(m.sec)}</span>` : ''}</button><figcaption>${m.cap}</figcaption></figure>`;
+        const small = file(id + '-s.jpg'),
+          size = `style="aspect-ratio:${m.w}/${m.h}"`,
+          img = `<img src="${small}" alt="" loading="lazy">`,
+          // 크게 보기는 Media 화면에서만. 다른 화면의 사진은 누를 수 없고, 영상은 그 자리에서 재생
+          tile = !box.closest('#v-media')
+            ? m.sec
+              ? `<video class="tile" ${size} src="${file(id + '.mp4')}" poster="${small}" preload="none" controls muted playsinline aria-label="${m.cap}"></video>`
+              : `<div class="tile" ${size}>${img}</div>`
+            : `<button class="tile" data-id="${id}" ${size} aria-label="${m.sec ? 'Play video' : 'Enlarge photo'}: ${m.cap}">${img}${m.sec ? `<span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z"/></svg>${time(m.sec)}</span>` : ''}</button>`;
+        return `<figure class="${m.w > m.h ? 'land' : 'port'}" style="flex:${m.w / m.h} 1 0">${tile}<figcaption>${m.cap}</figcaption></figure>`;
       })
       .join('');
   const show = (i) => {

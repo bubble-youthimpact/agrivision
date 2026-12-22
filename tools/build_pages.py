@@ -17,6 +17,7 @@ PAGES = {
     'reports': ('report', 'Create farm reports and policy memos by region and flight date, and download them as PDF files. Demonstration data.'),
     'media': ('media', 'Photos and short videos from a drone flight over rice fields on September 21, 2026.'),
     'methods': ('guide', 'How AgriVision combines drone imaging, vegetation analysis and regional data, with definitions of each index.'),
+    'about': ('about', 'AgriVision supports farmers in Seosan with drone imaging and data, in partnership with 귀농인의 마을. Background, goals and 14-month plan.'),
     'privacy': ('privacy', 'What AgriVision stores in your browser, what it does not collect, and how to delete saved notes.'),
 }
 
