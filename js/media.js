@@ -1,5 +1,5 @@
 // 현장 사진과 영상: 목록, 배치, 크게 보기
-// 파일은 media/ 폴더에 있음. 이름-s.jpg는 목록용 작은 이미지, 이름.jpg 또는 이름.mp4는 원본
+// 파일은 assets/ 폴더에 있음. 이름-s.jpg는 목록용 작은 이미지, 이름.jpg 또는 이름.mp4는 원본
 // HTML에서 <div class="shots" data-m="이름 이름"></div>로 원하는 곳에 배치
 
 // [이름, 가로, 세로, 설명, 영상 길이(초)]
@@ -26,7 +26,7 @@ const MEDIA = [
   const el = (i) => document.getElementById(i),
     lb = el('lb'),
     // 한 파일로 묶은 미리보기에서는 window.MEDIA_FILES에 내장된 파일을 사용
-    file = (n) => window.MEDIA_FILES?.[n] || 'media/' + n,
+    file = (n) => window.MEDIA_FILES?.[n] || 'assets/' + n,
     time = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   let at = 0;
   for (const box of document.querySelectorAll('.shots'))
@@ -71,5 +71,5 @@ const MEDIA = [
     const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (k && e.target.tagName != 'VIDEO') show(at + k);
   });
-  addEventListener('hashchange', () => lb.open && lb.close());
+  for (const t of ['hashchange', 'popstate']) addEventListener(t, () => lb.open && lb.close());
 }

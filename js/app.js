@@ -450,6 +450,45 @@ const head = document.querySelector('header'),
   isOpen = () => head.classList.contains('menu');
 $('mb').onclick = () => menu(!isOpen());
 // onclick이 false를 돌려주면 링크 이동이 취소되므로 중괄호로 감쌈
+// 주소: 웹에서는 /regions 같은 깨끗한 주소를, 파일로 열거나 다른 페이지 안에 표시할 때는 #region 형식을 사용
+// 웹 서버에는 각 주소에 해당하는 regions.html 등이 있어야 함(tools/build_pages.py가 index.html로 생성)
+const PATHS = {
+    map: '',
+    region: 'regions',
+    photo: 'photo-analysis',
+    report: 'reports',
+    media: 'media',
+    guide: 'methods',
+    privacy: 'privacy',
+  },
+  CLEAN = /^https?:$/.test(location.protocol) && !window.claude && window.top === window,
+  BASE = location.pathname.replace(/[^/]*$/, ''),
+  urlOf = (v) => (CLEAN ? BASE + PATHS[v] : '#' + v),
+  viewNow = () => {
+    const old = location.hash.slice(1);
+    if (!CLEAN) return old in PATHS ? old : 'map';
+    // 예전 #주소로 들어오면 새 주소로 바꿈
+    if (old in PATHS) {
+      history.replaceState(null, '', urlOf(old));
+      return old;
+    }
+    const p = location.pathname.slice(BASE.length).replace(/\.html$/, '');
+    return Object.keys(PATHS).find((v) => PATHS[v] == p) || 'map';
+  },
+  go = (v) => {
+    if (!CLEAN) location.hash = v;
+    else if (v != cur) {
+      history.pushState(null, '', urlOf(v));
+      route();
+    }
+  };
+if (!CLEAN) document.querySelectorAll('a[data-v]').forEach((a) => (a.href = urlOf(a.dataset.v)));
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-v]');
+  if (!a || !CLEAN || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  go(a.dataset.v);
+});
 $('nav').onclick = (e) => {
   if (e.target.closest('a') && isOpen()) menu(false, true);
 };
@@ -471,7 +510,7 @@ $('zm').onclick = () => {
   $('zm').textContent = on ? 'Show whole map' : 'Enlarge map';
   if (on) center();
 };
-const views = ['map', 'region', 'photo', 'report', 'media', 'guide', 'privacy'];
+const views = Object.keys(PATHS);
 let cur = 'map';
 function draw() {
   ({ map, region, report, photo: () => src || sample(), media() {}, guide() {}, privacy() {} })[cur]();
@@ -481,14 +520,13 @@ function draw() {
   S.p = p;
 }
 function route() {
-  const k = location.hash.slice(1),
-    was = cur;
-  cur = views.includes(k) ? k : 'map';
+  const was = cur;
+  cur = viewNow();
   views.forEach((v) => ($('v-' + v).hidden = v != cur));
   document
     .querySelectorAll('nav a')
     .forEach((a) =>
-      a.hash == '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'),
+      a.dataset.v == cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'),
     );
   draw();
   if (was != cur) scrollTo(0, 0);
@@ -558,7 +596,7 @@ $('rk').onclick = $('rtb').onclick = (e) => {
   if (b) {
     S.r = +b.dataset.r;
     S.p = null;
-    location.hash = 'map';
+    go('map');
   }
 };
 $('up').onchange = (e) => load(e.target.files[0]);
@@ -626,6 +664,7 @@ $('keep').onclick = () => {
   $('wipe').focus();
 };
 addEventListener('hashchange', route);
+addEventListener('popstate', route);
 let rz;
 const ro = new ResizeObserver(() => {
   clearTimeout(rz);
